@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>更新情報 / What's New — Petatto.md</title>
+  <meta name="description"
+    content="Petatto.md の各バージョンで変わったこと。新機能、更新後に見た目が変わるところ、修正の一覧。" />
+  <meta name="robots" content="index,follow" />
+
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="alternate icon" href="assets/icon.png" />
+
+  <!-- アクセス解析: index.html と同じ自前ホスト＋SRI の GoatCounter（Cookieレス）。
+       count.js を差し替える際は index.html 側と同じ integrity を再計算して両方に反映すること。 -->
+  <script data-goatcounter="https://petatto-md.goatcounter.com/count"
+    async src="assets/count.js"
+    integrity="sha384-2UjvVpptg4JlEVgJI2PdscrjOjPcil/4F1ZvIMJ81CShQnEDSlPI+l4PfogvTLYi"></script>
+
+  <style>
+    /* tips.html と同じ体裁。長文ページ用のローカルスタイル。 */
+    .legal { padding: 48px 0 84px; }
+    .legal h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--c-heading); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .legal .lead { font-size: 1.05rem; color: var(--c-text-soft); margin-bottom: 8px; }
+    /* scroll-margin-top は sticky ヘッダ（64px）の下に見出しが隠れないようにするため。
+       版の見出しの id（v1-7-0 等）はアプリの「詳しく見る」が開く URL の一部なので変えない。 */
+    .legal h2 {
+      font-size: 1.35rem; font-weight: 800; color: var(--c-heading);
+      margin: 40px 0 12px; padding-left: 12px; border-left: 4px solid var(--c-primary);
+      scroll-margin-top: 84px;
+    }
+    .legal h3 { font-size: 1.05rem; font-weight: 700; color: var(--c-heading); margin: 28px 0 8px; }
+    .legal h4 { font-size: 0.98rem; font-weight: 700; color: var(--c-heading); margin: 18px 0 6px; }
+    .legal p { margin: 10px 0; }
+    .legal ul, .legal ol { margin: 10px 0 10px 1.25em; }
+    .legal li { margin: 6px 0; }
+    .legal code, .legal kbd { background: var(--c-bg-alt); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; color: var(--c-primary-700); }
+    .legal a { color: var(--c-primary-700); text-decoration: underline; }
+    .legal a:hover { color: var(--c-primary); }
+    .legal .note { background: var(--c-bg-alt); border: 1px solid var(--c-border); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.95em; color: var(--c-text-soft); margin: 14px 0; }
+    .legal .fix { border-left: 3px solid var(--c-primary); }
+    .legal hr { border: 0; border-top: 1px solid var(--c-border); margin: 40px 0; }
+    /* 付箋ヘッダーの折りたたみボタンと同じ形の矢印 */
+    .legal .chev { vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+
+  <!-- ───────────────────── Header ───────────────────── -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Petatto.md ホームへ">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="28" height="28" />
+        <span class="brand-name">Petatto<span class="brand-dot">.md</span></span>
+      </a>
+      <div style="flex:1"></div>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="language">
+          <button type="button" data-lang="ja" class="is-active">JA</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="index.html">&larr; <span data-lang-block="ja">ホーム</span><span data-lang-block="en" hidden>Home</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="container container-narrow">
+
+      <div data-lang-block="ja">
+        <h1>更新情報</h1>
+        <p class="lead">Petatto.md の各バージョンで変わったことをまとめています。</p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h1>What's New</h1>
+        <p class="lead">What changed in each version of Petatto.md.</p>
+      </div>
+
+      <!-- ═════════════════════ v1.7.0 ═════════════════════ -->
+      <h2 id="v1-7-0">v1.7.0</h2>
+
+      <!-- ───────────────────── 日本語 ───────────────────── -->
+      <div data-lang-block="ja">
+        <h3>新機能: 付箋の折りたたみ</h3>
+        <p>
+          付箋のヘッダーに、折りたたみのボタン（<svg class="chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" /></svg> 下向きの矢印）が加わりました。
+          押すと付箋がタイトルの帯だけになり、もう一度押す（<svg class="chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" /></svg> 右向きの矢印）と元の大きさに戻ります。
+          今は読まないメモを、場所だけ残して小さくしておけます。
+        </p>
+        <ul>
+          <li>折りたたんだ状態は、アプリを終了しても保たれます。</li>
+          <li>折りたたんだままでも、移動・色の変更・「×」（付箋化の解除）はできます。</li>
+          <li>本文の編集、ファイル名の変更、文字サイズ（<code>A±</code>）の変更、大きさの変更は、展開してから行ってください。</li>
+          <li>折りたたみ中の付箋に通知が出るときは、付箋を自動では展開せず、帯の位置に表示します。</li>
+        </ul>
+
+        <h3>更新した方へ: 見た目が変わるところ</h3>
+
+        <h4>付箋の高さが、一度だけ少し低く見えることがあります</h4>
+        <p>
+          これまでのバージョンから更新すると、展開している付箋の高さが、これまでより少し（30 ピクセルほど）低く見えることがあります。
+          これまでは保存した大きさより高く表示されていたのを、保存した大きさどおりに表示するように直したためです。
+          保存されている大きさそのものは変わっていません。
+        </p>
+        <p class="note fix">
+          低いと感じる付箋は、四辺・四隅をドラッグして大きさを直してください。
+          低く見えるのは更新時の一度きりで、直した大きさは次回からそのまま表示されます。
+        </p>
+
+        <h4>Windows の「テキストのサイズ」に従うのは、本文の文字だけになりました</h4>
+        <p>
+          Windows の「設定」→「アクセシビリティ」→「テキストのサイズ」を大きくしている場合、
+          その設定に従うのは付箋の本文の文字だけになりました。ヘッダー・余白・通知は標準の大きさで表示されます。
+          「テキストのサイズ」を変えていない場合、この変更による見た目の違いはありません。
+        </p>
+        <p>
+          本文の文字の大きさは、これまでどおりヘッダーの <code>A±</code> でも 5 段階で変えられます。
+        </p>
+
+        <h4>更新後の最初の起動で、「更新のお知らせ」が出ます</h4>
+        <p>
+          上の 2 点をお伝えするために、付箋が 1 枚以上あるときは、更新後の起動でメインウィンドウが開き、「更新のお知らせ」を表示します。
+          「閉じる」を押すまでは起動のたびに表示され、押した後は表示されません。
+        </p>
+
+        <h3>そのほかの変更・修正</h3>
+        <ul>
+          <li>
+            <strong>読めない md の付箋を消さなくなりました。</strong>
+            ほかのアプリが md を占有している、クラウド同期のファイルがオフラインになっている、といった理由で md を確かめられないとき、
+            付箋の位置・色・状態を残したまま、本文の場所にエラーを表示します。
+            読めるようになった後は、md が変更されたとき、またはメインウィンドウの「再走査」で読み直します。
+          </li>
+          <li>
+            <strong>md へのシンボリックリンクの扱いをそろえました。</strong>
+            シンボリックリンクの md は、アプリの起動中に vault に加わった場合も、トレイの「新規付箋化...」で選んだ場合も、付箋になりません
+            （起動時のスキャンではこれまでも対象外でした）。「新規付箋化...」で選ぶと「このファイルはシンボリックリンクのため付箋化できません」と表示されます。
+          </li>
+          <li>
+            付箋では <kbd>Win</kbd>+<kbd>↑</kbd>（最大化）と <kbd>Win</kbd>+<kbd>↓</kbd>（最小化）が効かなくなりました。
+            付箋はタスクバーに出ないため、最小化すると戻す手段がなかったためです。<kbd>Win</kbd>+<kbd>D</kbd>（デスクトップの表示）はこれまでどおり使えます。
+          </li>
+          <li>
+            編集中の md が見つからなくなったときの「別名で保存」で作るファイル名が、表示言語によらず <code>&lt;名前&gt; (recovered).md</code> になりました
+            （これまでは英語表示でも <code>(復旧)</code> でした）。
+          </li>
+          <li>小さい付箋でも、編集中のファイルが外部で変更されたとき・見つからなくなったときのダイアログの全文とすべてのボタンに、スクロールで届くようになりました。長い通知は付箋の幅いっぱいで折り返します。</li>
+          <li>表示の拡大率が違う複数のモニタで、付箋が開くたびに大きくなる問題と、トレイから開き直した付箋の表示の倍率が合わない問題を直しました。</li>
+          <li>編集中に、ファイルの外部での変更と削除・移動が重なったときの通知の出方を直しました。</li>
+        </ul>
+
+        <h3>既知の制限</h3>
+        <ul>
+          <li>折りたたんだまま、表示の拡大率が違うモニタへ動かしてから展開すると、高さがずれることがあります。四辺・四隅をドラッグして直せます。</li>
+          <li>通知とダイアログの文字は、Windows の「テキストのサイズ」に従いません。</li>
+        </ul>
+      </div>
+
+      <!-- ───────────────────── English ───────────────────── -->
+      <div data-lang-block="en" hidden>
+        <h3>New: collapsible sticky notes</h3>
+        <p>
+          The header of each sticky note now has a collapse button (<svg class="chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" /></svg> a down arrow).
+          Click it to shrink the note to just its title bar; click again (<svg class="chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" /></svg> a right arrow) to restore its size.
+          Keep a note in its place without letting it take up room while you aren't reading it.
+        </p>
+        <ul>
+          <li>The collapsed state is kept after you quit the app.</li>
+          <li>While collapsed, you can still move the note, change its color, and use "×" (unpin).</li>
+          <li>To edit the body, rename the file, change the font size (<code>A±</code>), or resize the note, expand it first.</li>
+          <li>When a collapsed note has something to tell you, the notification appears over the title bar; the note is not expanded automatically.</li>
+        </ul>
+
+        <h3>If you are updating: what looks different</h3>
+
+        <h4>Notes may look slightly shorter, once</h4>
+        <p>
+          After updating from an earlier version, expanded sticky notes may look slightly shorter (about 30 pixels) than before.
+          Earlier versions displayed notes taller than their saved size; notes are now displayed at exactly the saved size.
+          The saved size itself has not changed.
+        </p>
+        <p class="note fix">
+          If a note looks too short, drag its edge or corner to resize it.
+          This happens only once, at the update, and the size you set will be kept from now on.
+        </p>
+
+        <h4>Only the body text now follows the Windows "Text size" setting</h4>
+        <p>
+          If you have increased "Text size" in Windows (Settings → Accessibility → Text size),
+          only the body text of a note now follows that setting. The header, padding, and notifications are shown at the standard size.
+          If you haven't changed "Text size", nothing looks different because of this change.
+        </p>
+        <p>
+          As before, you can also change the body font size in 5 steps with <code>A±</code> in the header.
+        </p>
+
+        <h4>An "About this update" notice appears after updating</h4>
+        <p>
+          To tell you about the two points above, if you have at least one sticky note, the main window opens at the first launch after the update and shows an "About this update" notice.
+          It appears at every launch until you click "Close", and not after that.
+        </p>
+
+        <h3>Other changes and fixes</h3>
+        <ul>
+          <li>
+            <strong>Notes whose md can't be read are no longer removed.</strong>
+            When the md can't be checked — for example, another app has it locked, or a cloud-synced file is offline —
+            the note keeps its position, color, and state, and shows an error in place of the body.
+            Once the file is readable again, it is reloaded when the md changes or when you press "Rescan" in the main window.
+          </li>
+          <li>
+            <strong>Symbolic links to md files are now handled consistently.</strong>
+            A symlinked md does not become a sticky note, whether it is added to the vault while the app is running or picked with "New sticky note..." in the tray menu
+            (the scan at startup already skipped them). Picking one with "New sticky note..." shows "This file is a symbolic link and cannot be turned into a sticky note".
+          </li>
+          <li>
+            <kbd>Win</kbd>+<kbd>↑</kbd> (maximize) and <kbd>Win</kbd>+<kbd>↓</kbd> (minimize) no longer act on sticky notes.
+            Notes don't appear on the taskbar, so a minimized note had no way back. <kbd>Win</kbd>+<kbd>D</kbd> (show desktop) works as before.
+          </li>
+          <li>
+            When an md you are editing goes missing, the file created by "Save as..." is now named <code>&lt;name&gt; (recovered).md</code> regardless of the display language
+            (it used to be <code>(復旧)</code>, even in the English UI).
+          </li>
+          <li>On small notes, you can now scroll to the full text and every button of the dialogs shown when the file you are editing was changed externally or has gone missing. Long notifications wrap across the full width of the note.</li>
+          <li>Fixed notes growing each time they open, and notes reopened from the tray being drawn at the wrong scale, on multiple monitors with different display scaling.</li>
+          <li>Fixed how notifications are shown when an external change and a deletion or move of the file overlap while you are editing.</li>
+        </ul>
+
+        <h3>Known limitations</h3>
+        <ul>
+          <li>If you move a collapsed note to a monitor with different display scaling and then expand it, its height may be off. Drag an edge or corner to fix it.</li>
+          <li>Text in notifications and dialogs does not follow the Windows "Text size" setting.</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ───────────────────── Footer ───────────────────── -->
+  <footer class="site-footer" style="border-top:1px solid var(--c-border); padding:28px 0;">
+    <div class="container footer-bottom">
+      <span>© 2026 Just2enough. All rights reserved.</span>
+      <a href="index.html" data-lang-block="ja">&larr; ホームへ戻る</a>
+      <a href="index.html" data-lang-block="en" hidden>&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    // JA/EN トグル（main.js には依存しない）。tips.html の実装に、URL の ?lang= を足したもの。
+    // ?lang=ja|en はアプリの「詳しく見る」が付ける。そのときはその言語で表示するだけで、
+    // 保存した選択（localStorage）は書き換えない。保存するのは JA/EN ボタンを押したときと、
+    // ?lang= が無いとき（tips.html と同じ）。
+    (function () {
+      "use strict";
+      var KEY = "petatto-lang";
+      function fromUrl() {
+        var m = /[?&]lang=(ja|en)(?:&|$)/.exec(window.location.search);
+        return m ? m[1] : null;
+      }
+      function detect() {
+        var saved = localStorage.getItem(KEY);
+        if (saved === "ja" || saved === "en") return saved;
+        return (navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+      }
+      function apply(lang, persist) {
+        document.querySelectorAll("[data-lang-block]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang-block") !== lang;
+        });
+        document.documentElement.lang = lang;
+        if (persist) localStorage.setItem(KEY, lang);
+        document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+        });
+      }
+      document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-lang"), true); });
+      });
+      var urlLang = fromUrl();
+      if (urlLang) apply(urlLang, false);
+      else apply(detect(), true);
+    })();
+  </script>
+</body>
+</html>
