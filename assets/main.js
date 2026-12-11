@@ -21,7 +21,7 @@
       "nav.news": "お知らせ",
 
       "hero.eyebrow": "Obsidian × Windows デスクトップ",
-      "hero.title": '見たいメモを、<br />デスクトップに<span class="nowrap"><span class="hl">ペタッと</span>。</span>',
+      "hero.title": 'Markdownを、<br />デスクトップに<span class="nowrap"><span class="hl">ペタッと</span>。</span>',
       "hero.sub":
         "Obsidian vault の Markdown（.mdファイル）を、Windows デスクトップに<strong>付箋</strong>として貼り付け。TODO・進行中タスク・今見ておきたいメモを、いつも目に入る場所へ。",
       "hero.download": "Microsoft Store で入手",
@@ -176,7 +176,7 @@
       "nav.news": "News",
 
       "hero.eyebrow": "Obsidian × Windows desktop",
-      "hero.title": 'Stick the notes<br />you care about,<br />on your desktop,<br /><span class="hl word-petatto">petatto.</span>',
+      "hero.title": 'Stick Markdown<br />on your desktop,<br /><span class="hl word-petatto">petatto.</span>',
       "hero.sub":
         'Pin Markdown (.md files) from your Obsidian vault onto your Windows desktop as <strong>sticky notes</strong>. Keep TODOs, work-in-progress, and must-see notes always in view.',
       "hero.download": "Get it from the Microsoft Store",
