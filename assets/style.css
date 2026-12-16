@@ -213,15 +213,21 @@ code, pre { font-family: var(--font-mono); }
 .card code { background: var(--c-bg-alt); padding: 1px 5px; border-radius: 4px; font-size: .92em; color: var(--c-primary-700); }
 
 /* ───────── Screenshots ───────── */
-.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
 .shot {
+  grid-column: span 3;
   background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius);
   padding: 16px; box-shadow: var(--shadow-sm);
   transition: transform .18s var(--ease), box-shadow .18s var(--ease);
 }
 .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.shot-wide { grid-column: span 2; }
+.shot-wide { grid-column: span 6; }
+/* 2:1 で並べる組。高さの違う画像でも説明文の位置が揃うよう、画像は上下中央に置く */
+.shot-major { grid-column: span 4; }
+.shot-minor { grid-column: span 2; }
+.shot-major, .shot-minor { display: flex; flex-direction: column; }
 .shot img { border-radius: var(--radius-sm); margin: 0 auto; }
+.shot-major img, .shot-minor img { margin: auto; }
 .shot figcaption { text-align: center; font-size: 13.5px; color: var(--c-text-mute); font-weight: 600; margin-top: 14px; }
 
 /* ───────── Steps ───────── */
@@ -432,6 +438,10 @@ code, pre { font-family: var(--font-mono); }
   }
   .nav a:last-child { border-bottom: 0; }
 }
+@media (max-width: 900px) {
+  /* 2:1 のままだと小さい側の画像の文字が読めない大きさになる */
+  .shot-major, .shot-minor { grid-column: span 3; }
+}
 @media (max-width: 600px) {
   .section { padding: 60px 0; }
   .hero { padding: 48px 0 40px; }
@@ -441,7 +451,7 @@ code, pre { font-family: var(--font-mono); }
   /* 長いダウンロードボタンを折り返し可にして横スクロールの発生を防ぐ */
   .btn-xl { white-space: normal; }
   .cards, .shots { grid-template-columns: 1fr; }
-  .shot-wide { grid-column: auto; }
+  .shot, .shot-wide, .shot-major, .shot-minor { grid-column: auto; }
   .header-actions .btn-ghost { display: none; }
   .container { padding: 0 18px; }
   .footer-inner { flex-direction: column; gap: 20px; }
